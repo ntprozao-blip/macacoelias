@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Macaco Voador Desviando de Bananas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 2s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .gif-container {
+            position: relative;
+            z-index: 10;
+            animation: float 3s ease-in-out infinite;
+            filter: drop-shadow(0 20px 40px rgba(0,0,0,0.5));
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-20px) rotate(2deg); }
+        }
+
+        .gif-container img {
+            max-width: 90vw;
+            max-height: 90vh;
+            border-radius: 20px;
+        }
+
+        .flying-banana {
+            position: absolute;
+            font-size: 3rem;
+            animation: flyBanana 4s linear infinite;
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        @keyframes flyBanana {
+            0% { transform: translateX(-100px) translateY(0) rotate(0deg); }
+            100% { transform: translateX(calc(100vw + 100px)) translateY(-100px) rotate(360deg); }
+        }
+
+        .banana-1 { top: 10%; animation-delay: 0s; }
+        .banana-2 { top: 30%; animation-delay: 1s; font-size: 2rem; }
+        .banana-3 { top: 60%; animation-delay: 2s; font-size: 4rem; }
+        .banana-4 { top: 80%; animation-delay: 3s; font-size: 2.5rem; }
+
+        .speed-lines {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .speed-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: speed 1s linear infinite;
+        }
+
+        @keyframes speed {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100vw); }
+        }
+
+        .line-1 { top: 20%; width: 100px; animation-delay: 0s; }
+        .line-2 { top: 50%; width: 150px; animation-delay: 0.3s; }
+        .line-3 { top: 70%; width: 80px; animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    <div class="speed-lines">
+        <div class="speed-line line-1"></div>
+        <div class="speed-line line-2"></div>
+        <div class="speed-line line-3"></div>
+    </div>
+    <div class="flying-banana banana-1">🍌</div>
+    <div class="flying-banana banana-2">🍌</div>
+    <div class="flying-banana banana-3">🍌</div>
+    <div class="flying-banana banana-4">🍌</div>
+    <div class="gif-container">
+        <img src="https://kimi-web-img.moonshot.cn/img/content.presentermedia.com/595dc625e1d26e29c5118070001082f1cedf5ab0.gif" 
+             alt="Macaco voador desviando de bananas">
+    </div>
+    <script>
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 50; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.animationDelay = Math.random() * 2 + 's';
+            starsContainer.appendChild(star);
+        }
+        setInterval(() => {
+            const banana = document.createElement('div');
+            banana.className = 'flying-banana';
+            banana.textContent = '🍌';
+            banana.style.top = Math.random() * 100 + '%';
+            banana.style.fontSize = (Math.random() * 2 + 2) + 'rem';
+            banana.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(banana);
+            setTimeout(() => banana.remove(), 4000);
+        }, 2000);
+    </script>
+</body>
+</html>
+
